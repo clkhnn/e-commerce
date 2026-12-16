@@ -16,7 +16,7 @@ function TemporaryPage({title}) {
 
 function PageContent(){
     return(
-        <main className="w-full">
+        <main className="w-full flex-1">
             <Switch>
                 <Route
                 exact

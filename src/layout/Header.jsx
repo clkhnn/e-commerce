@@ -84,7 +84,7 @@ function Header(){
                 </div>
             </div>
 
-            <div className="mx-auto mt-[23px] flex w-full max-w-[1437px] flex-wrap items-center justify-between px-[35px] xl:mt-[12px] xl:h-[58px] xl:flex-nowrap xl:px-[38px]">
+            <div className="mx-auto mt-[23px] flex w-full max-w-[1437px] flex-wrap items-center justify-between px-4 sm:px-6 xl:mt-[12px] xl:h-[58px] xl:flex-nowrap xl:px-[38px]">
 
                 <Link
                 to="/"
@@ -94,33 +94,42 @@ function Header(){
                 </Link>
 
                 <nav
-          className={`${
-            isMenuOpen ? 'flex' : 'hidden'
-          } order-3 w-full flex-col items-center gap-[30px] py-[35px] xl:order-2 xl:mx-auto xl:flex xl:w-auto xl:flex-row xl:gap-[15px] xl:py-0`}
-        >
-          {navigationLinks.map((link) => (
-            <Link
-              key={link.label}
-              to={link.path}
-              onClick={closeMenu}
-              className={`flex items-center gap-[5px] whitespace-nowrap text-[30px] font-normal leading-[45px] tracking-[0.2px] text-[#737373] xl:text-[14px] xl:leading-[24px] ${
-                link.label === 'Shop'
-                  ? 'xl:font-medium xl:text-[#252B42]'
-                  : 'xl:font-bold'
-              }`}
-            >
-              {link.label}
+  className={`${
+    isMenuOpen ? 'flex' : 'hidden'
+  } order-3 w-full flex-col items-center gap-[30px] py-[35px] xl:order-2 xl:mx-auto xl:flex xl:w-auto xl:flex-row xl:gap-[15px] xl:py-0`}
+>
+  {navigationLinks.map((link) => (
+    <Link
+      key={link.label}
+      to={link.path}
+      onClick={closeMenu}
+      className={`flex items-center gap-[5px] whitespace-nowrap text-[30px] font-normal leading-[45px] tracking-[0.2px] text-[#737373] xl:text-[14px] xl:leading-[24px] ${
+        link.label === 'Shop'
+          ? 'xl:font-medium xl:text-[#252B42]'
+          : 'xl:font-bold'
+      }`}
+    >
+      {link.label}
 
-              {link.dropdown && (
-                <img
-                  src={chevronDownIcon}
-                  alt=""
-                  className="hidden xl:block"
-                />
-              )}
-            </Link>
-          ))}
-        </nav>
+      {link.dropdown && (
+        <img
+          src={chevronDownIcon}
+          alt=""
+          className="hidden xl:block"
+        />
+      )}
+    </Link>
+  ))}
+
+  <Link
+    to="/login"
+    onClick={closeMenu}
+    className="flex items-center gap-[8px] text-[16px] font-bold leading-[24px] tracking-[0.2px] text-[#23A6F0] xl:hidden"
+  >
+    <img src={userIcon} alt="" />
+    Login / Register
+  </Link>
+</nav>
 
         <div className="order-2 ml-auto flex items-center xl:order-3">
             <Link
