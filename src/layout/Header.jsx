@@ -31,7 +31,6 @@ const socialLinks = [
 
 function Header(){
     const [isMenuOpen, setIsMenuOpen] = useState(false);
-    
     function closeMenu(){
         setIsMenuOpen(false);
     }
@@ -39,7 +38,7 @@ function Header(){
         <header className="w-full bg-white pb-[8px] font-[Montserrat]">
             <div className="hidden h-[58px] bg-[#252B42] text-white xl:flex">
                 <div className="mx-auto flex h-full w-full max-w-[1438px] items-center justify-between px-[24px]">
-                    
+
                     <div className="flex items-center gap-[10px]">
                         <a
                           href="tel:05387031031"
