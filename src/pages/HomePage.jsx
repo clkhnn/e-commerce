@@ -1,5 +1,5 @@
-
 import { Link } from 'react-router-dom';
+import ProductCard from '../components/ProductCard.jsx';
 import heroModel from '../assets/home/hero-model.png';
 import heroCircle from '../assets/home/hero-circle.svg';
 import heroSmallCircle from '../assets/home/hero-small-circle.svg';
@@ -488,42 +488,15 @@ function HomePage() {
       <div className="flex flex-col items-start px-[24px] py-[24px]">
         <div className="flex w-[295px] flex-col gap-[30px]">
 
-          {bestsellerProducts.map((product) => (
-            <div
-              key={product.id}
-              className="flex h-[522px] w-[295px] flex-col items-center overflow-hidden bg-white"
-            >
-              <div className="h-[360px] w-[295px] shrink-0 overflow-hidden">
-                <img
-                  src={product.image}
-                  alt={product.name}
-                  className="h-full w-full object-cover"
-                />
-              </div>
+          
+{bestsellerProducts.map((product) => (
+  <ProductCard
+    key={product.id}
+    product={product}
+    variant="mobile"
+  />
+))}
 
-              <div className="flex h-[162px] w-full flex-col items-center gap-[10px] overflow-hidden px-[25px] pb-[35px] pt-[25px] text-center">
-
-                <h3 className="w-[131px] text-[16px] font-bold leading-[24px] tracking-[0.1px] text-[#252b42]">
-                  {product.name}
-                </h3>
-
-                <p className="whitespace-nowrap text-[14px] font-bold leading-[24px] tracking-[0.2px] text-[#737373]">
-                  {product.category}
-                </p>
-
-                <div className="flex items-start gap-[5px] px-[3px] py-[5px] text-[16px] font-bold leading-[24px] tracking-[0.1px]">
-                  <span className="w-[52px] text-[#bdbdbd]">
-                    {product.oldPrice}
-                  </span>
-
-                  <span className="w-[45px] text-[#23856d]">
-                    {product.price}
-                  </span>
-                </div>
-
-              </div>
-            </div>
-          ))}
 
         </div>
       </div>
@@ -660,7 +633,7 @@ function HomePage() {
 
       </div>
     </div>
-
+    
     {/* Product Cards */}
     <div className="flex w-[1115px] items-start justify-center">
 
@@ -670,99 +643,30 @@ function HomePage() {
 
           {/* First Row */}
           <div className="flex items-start gap-[30px]">
-
             {desktopBestsellerProducts.slice(0, 5).map((product) => (
-              <div
+              <ProductCard
                 key={product.id}
-                className="flex h-[400px] w-[183px] shrink-0 flex-col items-start overflow-hidden bg-white"
-              >
-
-                <div className="relative h-[238px] w-full shrink-0 overflow-hidden">
-
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                    className="absolute inset-0 h-full w-full object-cover"
-                  />
-
-                </div>
-
-                <div className="flex h-[162px] w-full flex-col items-center gap-[10px] overflow-hidden px-[25px] pb-[35px] pt-[25px] text-center">
-
-                  <h3 className="w-[131px] text-[16px] font-bold leading-[24px] tracking-[0.1px] text-[#252b42]">
-                    {product.name}
-                  </h3>
-
-                  <p className="whitespace-nowrap text-[14px] font-bold leading-[24px] tracking-[0.2px] text-[#737373]">
-                    {product.category}
-                  </p>
-
-                  <div className="flex items-start gap-[5px] px-[3px] py-[5px] text-[16px] font-bold leading-[24px] tracking-[0.1px]">
-
-                    <span className="w-[52px] text-[#bdbdbd]">
-                      {product.oldPrice}
-                    </span>
-
-                    <span className="w-[45px] text-[#23856d]">
-                      {product.price}
-                    </span>
-
-                  </div>
-                </div>
-              </div>
+                product={product}
+                variant="desktop"
+              />
             ))}
-
           </div>
 
           {/* Second Row */}
           <div className="flex items-start gap-[30px]">
-
             {desktopBestsellerProducts.slice(5, 10).map((product) => (
-              <div
+              <ProductCard
                 key={product.id}
-                className="flex h-[400px] w-[183px] shrink-0 flex-col items-start overflow-hidden bg-white"
-              >
-
-                <div className="relative h-[238px] w-full shrink-0 overflow-hidden">
-
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                    className="absolute inset-0 h-full w-full object-cover"
-                  />
-
-                </div>
-
-                <div className="flex h-[162px] w-full flex-col items-center gap-[10px] overflow-hidden px-[25px] pb-[35px] pt-[25px] text-center">
-
-                  <h3 className="w-[131px] text-[16px] font-bold leading-[24px] tracking-[0.1px] text-[#252b42]">
-                    {product.name}
-                  </h3>
-
-                  <p className="whitespace-nowrap text-[14px] font-bold leading-[24px] tracking-[0.2px] text-[#737373]">
-                    {product.category}
-                  </p>
-
-                  <div className="flex items-start gap-[5px] px-[3px] py-[5px] text-[16px] font-bold leading-[24px] tracking-[0.1px]">
-
-                    <span className="w-[52px] text-[#bdbdbd]">
-                      {product.oldPrice}
-                    </span>
-
-                    <span className="w-[45px] text-[#23856d]">
-                      {product.price}
-                    </span>
-
-                  </div>
-                </div>
-              </div>
+                product={product}
+                variant="desktop"
+              />
             ))}
-
           </div>
 
         </div>
       </div>
     </div>
+
 
     {/* Load More Button */}
     <Link
