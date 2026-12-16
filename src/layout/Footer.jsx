@@ -128,17 +128,16 @@ function Footer(){
                             className="flex items-center gap-[10px]"
                             >
                             <img src={phoneIcon} alt="" className="shrink-0" />
-                            <span className="h-[29.25px] w-[205px] overflow-hidden text-[14px] font-bold leading-[24px] tracking-[0.2px] text-[#737373]">
+                              <span className="min-w-0 break-words text-[14px] font-bold leading-[24px] tracking-[0.2px] text-[#737373]">
                                 (538) 703 1031
-                            </span>
+                              </span>
                             </a>
 
                             <div className="flex items-center gap-[10px]">
-                                <img src={mapIcon} alt="" className="shrink-0" />
-                                
-                                <span className="h-[29.25px] w-[205px] overflow-hidden break-words text-[14px] font-bold leading-[24px] tracking-[0.2px] text-[#737373]">
-                                    Mustafa Kemal Atatürk bulvarı
-                                </span>
+                            <img src={mapIcon} alt="" className="shrink-0" />    
+                              <span className="min-w-0 break-words text-[14px] font-bold leading-[24px] tracking-[0.2px] text-[#737373]">
+                                Mustafa Kemal Atatürk bulvarı
+                              </span>
                             </div>
 
                             <a
@@ -147,8 +146,8 @@ function Footer(){
                             >
                                 <img src={emailIcon} alt="" className="shrink-0" />
 
-                                <span className="h-[29.25px] w-[205px] overflow-hidden text-[14px] font-bold leading-[24px] tracking-[0.2px] text-[#737373]">
-                                    celikhan.celik10@gmail.com
+                                <span className="min-w-0 break-all text-[14px] font-bold leading-[24px] tracking-[0.2px] text-[#737373]">
+                                  celikhan.celik10@gmail.com
                                 </span>
                             </a>
                         </div>
