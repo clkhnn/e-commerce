@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import ProductCard from '../components/ProductCard.jsx';
+import ProductSlider from '../components/ProductSlider.jsx';
 import heroModel from '../assets/home/hero-model.png';
 import heroCircle from '../assets/home/hero-circle.svg';
 import heroSmallCircle from '../assets/home/hero-small-circle.svg';
@@ -471,8 +472,8 @@ function HomePage() {
 
         </div>
       </section>
-<section className="h-[3168px] w-full bg-white lg:hidden">
-  <div className="mx-auto flex h-full w-[343px] flex-col items-center gap-[24px] py-[80px]">
+<section className="w-full bg-white lg:hidden">
+  <div className="mx-auto flex w-[343px] flex-col items-center gap-[24px] py-[80px]">
     <div className="flex h-[114px] w-[300px] flex-col items-center">
       <div className="flex w-[279px] flex-col items-center">
         <h2 className="w-[239px] text-center text-[24px] font-bold leading-[32px] tracking-[0.1px] text-[#252b42]">
@@ -484,23 +485,7 @@ function HomePage() {
         </p>
       </div>
     </div>
-    <div className="h-[2794px] w-[343px] py-[8px]">
-      <div className="flex flex-col items-start px-[24px] py-[24px]">
-        <div className="flex w-[295px] flex-col gap-[30px]">
-
-          
-{bestsellerProducts.map((product) => (
-  <ProductCard
-    key={product.id}
-    product={product}
-    variant="mobile"
-  />
-))}
-
-
-        </div>
-      </div>
-    </div>
+    <ProductSlider products={bestsellerProducts} />
     <Link
       to="/shop"
       className="flex h-[52px] w-[256px] shrink-0 items-center justify-center rounded-[5px] border border-[#23a6f0] px-[40px] py-[15px] text-center text-[14px] font-bold leading-[22px] tracking-[0.2px] text-[#23a6f0]"
