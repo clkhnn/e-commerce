@@ -38,7 +38,6 @@ function Header(){
         <header className="w-full bg-white pb-[8px] font-[Montserrat]">
             <div className="hidden h-[58px] bg-[#252B42] text-white xl:flex">
                 <div className="mx-auto flex h-full w-full max-w-[1438px] items-center justify-between px-[24px]">
-
                     <div className="flex items-center gap-[10px]">
                         <a
                           href="tel:05387031031"
@@ -49,7 +48,6 @@ function Header(){
                             (538) 703-1031
                           </span>
                         </a>
-
                         <a
                           href="mailto:celikhan.celik10@gmail.com"
                           className="flex items-center gap-[5px] rounded-[5px] p-[10px]"
@@ -60,16 +58,13 @@ function Header(){
                           </span>
                         </a>
                     </div>
-
                     <p className="hidden text-[14px] font-bold leading-[24px] tracking-[0.2px] xl:block">
                         Follow us and get a chance to win 80% off
                     </p>
-
                     <div className="flex items-center gap-[10px]">
                         <span className="text-[14px] font-bold leading-[24px] tracking-[0.2px]">
                             Follow us :
                         </span>
-
                         <div className="flex items-center gap-[5px]">
                             {socialLinks.map((social) =>(
                                 <span
@@ -83,7 +78,6 @@ function Header(){
                     </div>
                 </div>
             </div>
-
             <div className="mx-auto mt-[23px] flex w-full max-w-[1437px] flex-wrap items-center justify-between px-4 sm:px-6 xl:mt-[12px] xl:h-[58px] xl:flex-nowrap xl:px-[38px]">
 
                 <Link

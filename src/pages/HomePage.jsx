@@ -236,13 +236,10 @@ const desktopBlogPosts = [
 function HomePage() {
   return (
     <div className="w-full bg-white">
-
       <section className="mx-auto flex h-[902px] w-[calc(100%-26px)] max-w-[388px] flex-col items-center overflow-hidden rounded-[20px] bg-gradient-to-r from-[#96E9FB] to-[#ABECD6] lg:hidden" >
 
         <div className="flex h-[904px] w-full shrink-0 flex-col items-center gap-[66px] overflow-hidden pt-[80px]">
-
           <div className="flex w-full flex-col items-center gap-[32.783px] text-center">
-
             <p className="text-[16px] font-bold leading-[24px] tracking-[0.1px] text-[#2A7CC7]">
               SUMMER2027
             </p>
@@ -269,11 +266,8 @@ function HomePage() {
             </Link>
 
           </div>
-
           <div className="flex h-[453px] w-full shrink-0 items-center justify-center overflow-hidden">
-
             <div className="relative h-[372.165px] w-[384.327px] shrink-0">
-
               <img
                 src={heroCircle}
                 alt=""
@@ -317,13 +311,11 @@ function HomePage() {
       </section>
 
 <section className="hidden h-[716px] w-full bg-white lg:block">
-
   <div className="relative mx-auto mt-[42px] h-[622px] w-[calc(100%-80px)] max-w-[1292px] translate-x-[-15px] rounded-[20px] bg-gradient-to-r from-[#96e9fb] to-[#abecd6]">
 
     <div className="absolute left-[126px] top-1/2 z-10 flex w-[548px] -translate-y-1/2 flex-col items-start gap-[30px]">
-
       <p className="text-[16px] font-bold leading-[24px] tracking-[0.1px] text-[#2a7cc7]">
-        SUMMER 2020
+        SUMMER 2027
       </p>
 
       <h1 className="whitespace-nowrap text-[58px] font-bold leading-[80px] tracking-[0.2px] text-[#252b42]">
@@ -388,17 +380,12 @@ function HomePage() {
           alt=""
           className="absolute left-[87.38px] top-[480.14px] h-[15.26px] w-[15.26px]"
         />
-
       </div>
     </div>
-
   </div>
 </section>
-
       <section className="flex h-[1173px] w-full shrink-0 flex-col items-center bg-white pb-[161px] pt-[160px] lg:hidden">
-
         <div className="flex w-full flex-col items-center gap-[60px]">
-
           {clientLogos.map((client) => (
             <div
               key={client.name}
@@ -411,17 +398,12 @@ function HomePage() {
               />
             </div>
           ))}
-
         </div>
       </section>
-
-{/* Desktop Client Logos Section */}
-<section className="hidden h-[175px] w-full items-center justify-center bg-white lg:flex">
-
-  <div className="flex h-[75px] w-[1054px] items-center justify-center gap-[30px]">
-
-    {clientLogos.map((client) => (
-      <div
+      <section className="hidden h-[175px] w-full items-center justify-center bg-white lg:flex">
+        <div className="flex h-[75px] w-[1054px] items-center justify-center gap-[30px]">
+        {clientLogos.map((client) => (
+        <div
         key={client.name}
         className={`flex h-[75px] shrink-0 items-center justify-center ${client.desktopColumn}`}
       >
@@ -430,21 +412,18 @@ function HomePage() {
           alt={client.name}
           className={`block max-w-none ${client.desktopSize}`}
         />
-      </div>
+        </div>
     ))}
 
-  </div>
-</section>
+        </div>
+      </section>
       <section className="h-[1430px] w-full bg-white lg:hidden">
-
         <div className="relative left-[6.5px] mx-auto flex w-[345px] flex-col gap-[15px] py-[24px]">
-
           {shopCards.map((card) => (
             <div
               key={card.id}
               className={`relative shrink-0 overflow-hidden ${card.width} ${card.height}`}
             >
-
               <img
                 src={card.image}
                 alt={card.alt}
@@ -469,7 +448,6 @@ function HomePage() {
               </div>
             </div>
           ))}
-
         </div>
       </section>
 <section className="w-full bg-white lg:hidden">
@@ -495,15 +473,9 @@ function HomePage() {
 
   </div>
 </section>
-
-{/* Desktop Shop Cards Section */}
 <section className="hidden h-[732px] w-full bg-white lg:block">
-
   <div className="relative left-[-40.5px] mx-auto w-[1185px] pt-[80px]">
-
     <div className="flex h-[572px] w-full items-start gap-[15px]">
-
-      {/* Left Large Card */}
       <div className="relative h-[572px] w-[612px] shrink-0 overflow-hidden">
 
         <img
@@ -530,12 +502,8 @@ function HomePage() {
         </div>
       </div>
 
-      {/* Right Cards */}
       <div className="flex h-[572px] w-[558px] shrink-0 flex-col gap-[22px]">
-
-        {/* Top Right Card */}
         <div className="relative h-[289px] w-[557px] shrink-0 overflow-hidden">
-
           <img
             src={desktopShopCardImage2}
             alt="Top product of the week"
@@ -554,11 +522,8 @@ function HomePage() {
             >
               EXPLORE ITEMS
             </Link>
-
           </div>
         </div>
-
-        {/* Bottom Right Card */}
         <div className="relative h-[261px] w-[557px] shrink-0 overflow-hidden">
 
           <img
@@ -585,29 +550,20 @@ function HomePage() {
             >
               EXPLORE ITEMS
             </Link>
-
           </div>
         </div>
-
       </div>
     </div>
   </div>
 </section>
-
-{/* Desktop Bestseller Products Section */}
 <section className="hidden h-[1241px] w-full bg-white lg:block">
 
   <div className="mx-auto flex h-full w-[1124px] flex-col items-center gap-[24px] overflow-hidden py-[80px]">
-
-    {/* Section Heading */}
     <div className="flex w-[692px] flex-col items-center">
-
       <div className="flex w-full flex-col items-center gap-[10px] text-center">
-
         <p className="text-[20px] font-normal leading-[30px] tracking-[0.2px] text-[#737373]">
           Featured Products
         </p>
-
         <h2 className="text-[24px] font-bold leading-[32px] tracking-[0.1px] text-[#252b42]">
           BESTSELLER PRODUCTS
         </h2>
@@ -618,15 +574,11 @@ function HomePage() {
 
       </div>
     </div>
-    
-    {/* Product Cards */}
     <div className="flex w-[1115px] items-start justify-center">
 
       <div className="flex w-[1092px] flex-col items-start overflow-hidden py-[8px]">
 
         <div className="flex flex-col gap-[15px] overflow-hidden p-[24px]">
-
-          {/* First Row */}
           <div className="flex items-start gap-[30px]">
             {desktopBestsellerProducts.slice(0, 5).map((product) => (
               <ProductCard
@@ -636,8 +588,6 @@ function HomePage() {
               />
             ))}
           </div>
-
-          {/* Second Row */}
           <div className="flex items-start gap-[30px]">
             {desktopBestsellerProducts.slice(5, 10).map((product) => (
               <ProductCard
@@ -652,15 +602,12 @@ function HomePage() {
       </div>
     </div>
 
-
-    {/* Load More Button */}
     <Link
       to="/shop"
       className="flex items-center justify-center overflow-hidden rounded-[5px] border border-[#23a6f0] px-[40px] py-[15px] text-center text-[14px] font-bold leading-[22px] tracking-[0.2px] text-[#23a6f0]"
     >
       LOAD MORE PRODUCTS
     </Link>
-
   </div>
 </section>
 
@@ -700,16 +647,10 @@ function HomePage() {
   </div>
 </section>
 
-{/* Desktop We Love What We Do Section */}
 <section className="hidden h-[658px] w-full bg-white lg:block">
-
   <div className="mx-auto flex h-full w-[1050px] items-center justify-center py-[80px]">
-
     <div className="flex h-[498px] w-full items-center gap-[90px]">
-
-      {/* Left Images */}
       <div className="relative h-[498px] w-[513px] shrink-0 overflow-hidden">
-
         <img
           src={desktopContentImage1}
           alt="Fashion campaign image"
@@ -723,10 +664,7 @@ function HomePage() {
         />
 
       </div>
-
-      {/* Right Content */}
       <div className="flex w-[447px] shrink-0 flex-col items-start gap-[16px]">
-
         <p className="whitespace-nowrap text-[16px] font-bold leading-[24px] tracking-[0.1px] text-[#23a6f0]">
           Featured Products
         </p>
@@ -748,20 +686,15 @@ function HomePage() {
             the two major realms of Classical physics:
             Newtonian mechanics
           </p>
-
         </div>
-
       </div>
-
     </div>
   </div>
 </section>
 
 <section className="h-[1214px] w-full bg-white lg:hidden">
   <div className="flex h-full w-full flex-col items-center gap-[80px] py-[80px]">
-
     <div className="flex flex-col items-center gap-[10px] text-center">
-
       <p className="text-[20px] font-normal leading-[30px] tracking-[0.2px] text-[#737373]">
         Featured Products
       </p>
@@ -775,9 +708,7 @@ function HomePage() {
         <br />
         the conflict between
       </p>
-
     </div>
-
     <div className="flex flex-col items-center gap-[30px]">
 
       {services.map((service) => (
@@ -798,25 +729,16 @@ function HomePage() {
           <p className="w-[225px] text-center text-[14px] font-normal leading-[20px] tracking-[0.2px] text-[#737373]">
             {service.description}
           </p>
-
         </div>
       ))}
-
     </div>
-
   </div>
 </section>
-
-{/* Desktop The Best Services Section */}
 <section className="hidden h-[632px] w-full bg-white lg:block">
 
   <div className="mx-auto flex h-full w-[1050px] flex-col items-center gap-[80px] overflow-hidden py-[80px]">
-
-    {/* Section Heading */}
     <div className="flex w-[692px] flex-col items-center">
-
       <div className="flex w-[691px] flex-col items-center gap-[10px] text-center">
-
         <p className="text-[20px] font-normal leading-[30px] tracking-[0.2px] text-[#737373]">
           Featured Products
         </p>
@@ -831,8 +753,6 @@ function HomePage() {
 
       </div>
     </div>
-
-    {/* Service Cards */}
     <div className="flex items-start justify-center gap-[30px]">
 
       {services.map((service) => (
@@ -949,16 +869,10 @@ function HomePage() {
   </div>
 </section>
 
-{/* Desktop Featured Posts Section */}
 <section className="hidden h-[744px] w-full bg-white lg:block">
-
   <div className="mx-auto flex h-full w-[1050px] flex-col items-center gap-[96px] overflow-hidden py-[80px]">
-
-    {/* Section Heading */}
     <div className="flex flex-col items-center">
-
       <div className="flex flex-col items-center gap-[10px] text-center">
-
         <p className="text-[14px] font-bold leading-[24px] tracking-[0.2px] text-[#23a6f0]">
           Practice Advice
         </p>
@@ -970,7 +884,6 @@ function HomePage() {
       </div>
     </div>
 
-    {/* Horizontal Blog Cards */}
     <div className="flex items-center gap-[30px]">
 
       {desktopBlogPosts.map((post) => (
@@ -979,16 +892,13 @@ function HomePage() {
           className={`flex h-[404px] shrink-0 items-start overflow-hidden bg-white ${post.width}`}
         >
 
-          {/* Card Image */}
           <div className="relative h-[404px] w-[209px] shrink-0 overflow-hidden">
-
             <img
               src={post.image}
               alt={post.alt}
               className="absolute inset-0 h-full w-full object-cover"
             />
 
-            {/* Product Actions */}
             <div className="absolute bottom-[24px] left-1/2 flex -translate-x-1/2 items-start gap-[10px]">
 
               {[
@@ -1009,26 +919,19 @@ function HomePage() {
               ))}
 
             </div>
-
-            {/* Sale Badge */}
             <span className="absolute left-[20px] top-[20px] rounded-[3px] bg-[#e74040] px-[10px] text-center text-[14px] font-bold leading-[24px] tracking-[0.2px] text-white shadow-[0px_2px_4px_0px_#0000001a]">
               Sale
             </span>
 
           </div>
 
-          {/* Product Information */}
           <div className="flex h-[404px] min-w-0 flex-1 flex-col items-start gap-[10px] overflow-hidden pb-[35px] pl-[25px] pr-[25px] pt-[25px]">
 
-            {/* Department and Rating */}
             <div className="flex w-full shrink-0 items-center justify-between gap-[5px]">
-
               <p className="whitespace-nowrap text-[14px] font-bold leading-[24px] tracking-[0.2px] text-[#23a6f0]">
                 English Department
               </p>
-
               <div className="flex shrink-0 items-center gap-[5px] rounded-[20px] bg-[#252b42] p-[5px]">
-
                 <img
                   src={desktopBlogStarIcon}
                   alt=""
@@ -1046,7 +949,6 @@ function HomePage() {
               Graphic Design
             </h3>
 
-            {/* Description */}
             <p className="w-[242px] shrink-0 text-[14px] font-normal leading-[20px] tracking-[0.2px] text-[#737373]">
               We focus on ergonomics and
               <br />
@@ -1054,10 +956,7 @@ function HomePage() {
               <br />
               only a keystroke away.
             </p>
-
-            {/* Sales */}
             <div className="flex shrink-0 items-center gap-[10px]">
-
               <img
                 src={desktopBlogSalesIcon}
                 alt=""
@@ -1070,31 +969,25 @@ function HomePage() {
 
             </div>
 
-            {/* Prices */}
             <div className="flex shrink-0 items-start gap-[5px] px-[3px] py-[5px] text-center text-[16px] font-bold leading-[24px] tracking-[0.1px]">
 
               <span className="w-[52px] text-[#bdbdbd]">
                 $16.48
               </span>
-
               <span className="w-[45px] text-[#23856d]">
                 $6.48
               </span>
 
             </div>
 
-            {/* Product Colors */}
             <img
               src={desktopBlogProductColors}
               alt="Available product colors"
               className="h-[16px] w-[82.231px] shrink-0"
             />
 
-            {/* Product Details */}
             <div className="flex w-full shrink-0 items-center justify-between overflow-hidden py-[15px]">
-
               <div className="flex items-center gap-[5px]">
-
                 <img
                   src={desktopBlogCalendarIcon}
                   alt=""
@@ -1104,9 +997,7 @@ function HomePage() {
                 <span className="text-[12px] font-normal leading-[16px] tracking-[0.2px] text-[#737373]">
                   22h...
                 </span>
-
               </div>
-
               <div className="flex items-center gap-[5px]">
 
                 <img
@@ -1118,9 +1009,7 @@ function HomePage() {
                 <span className="whitespace-nowrap text-[12px] font-normal leading-[16px] tracking-[0.2px] text-[#737373]">
                   64 Lessons
                 </span>
-
               </div>
-
               <div className="flex items-center gap-[5px]">
 
                 <img
@@ -1137,7 +1026,6 @@ function HomePage() {
 
             </div>
 
-            {/* Learn More */}
             <Link
               to="/shop"
               className="flex shrink-0 items-center gap-[10px] overflow-hidden rounded-[37px] border border-[#23a6f0] px-[20px] py-[10px]"
@@ -1152,18 +1040,13 @@ function HomePage() {
                 alt=""
                 className="h-[16px] w-[9.143px]"
               />
-
             </Link>
-
           </div>
         </article>
       ))}
-
     </div>
-
   </div>
 </section>
-
     </div>
   );
 }

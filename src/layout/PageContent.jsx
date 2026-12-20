@@ -1,5 +1,6 @@
 import { Switch, Route } from 'react-router-dom';
 import HomePage from '../pages/HomePage';
+import ShopPage from '../pages/ShopPage.jsx';
 
 function TemporaryPage({title}) {
     return(
@@ -26,7 +27,7 @@ function PageContent(){
                 />
                 <Route
                 path="/shop"
-                render={() => <TemporaryPage title="Shop" />}
+                component={ShopPage}
                 />
                 <Route
                 path="/about"
