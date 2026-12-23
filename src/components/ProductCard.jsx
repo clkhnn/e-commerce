@@ -1,9 +1,15 @@
+import { Link } from 'react-router-dom';
 
 function ProductCard({ product, variant = 'mobile' }) {
   const isDesktop = variant === 'desktop';
 
   return (
-    <div
+    <Link
+      to={{
+      pathname: `/product/${product.id}`,
+      state: { product },
+}}
+      aria-label={`View ${product.name}`}
       className={`flex shrink-0 flex-col items-center overflow-hidden bg-white ${
         isDesktop ? 'h-[400px] w-[183px]' : 'h-[522px] w-[295px]'
       }`}
@@ -39,7 +45,7 @@ function ProductCard({ product, variant = 'mobile' }) {
           </span>
         </div>
       </div>
-    </div>
+    </Link>
   );
 }
 
