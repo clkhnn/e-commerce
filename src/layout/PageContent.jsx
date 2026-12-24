@@ -4,6 +4,7 @@ import HomePage from '../pages/HomePage';
 import ShopPage from '../pages/ShopPage.jsx';
 import ProductDetailPage from '../pages/ProductDetailPage.jsx';
 import ContactPage from '../pages/ContactPage.jsx';
+import TeamPage from '../pages/TeamPage.jsx';
 
 function TemporaryPage({ title }) {
   return (
@@ -51,6 +52,11 @@ function PageContent() {
           render={() => <TemporaryPage title="About" />}
         />
 
+        <Route
+          exact
+          path="/team"
+          component={TeamPage}
+        />
         <Route
           path="/blog"
           render={() => <TemporaryPage title="Blog" />}

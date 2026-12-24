@@ -17,6 +17,7 @@ const navigationLinks = [
   { label: 'Home', path: '/' },
   { label: 'Shop', path: '/shop', dropdown: true },
   { label: 'About', path: '/about' },
+  { label: 'Team', path: '/team' },
   { label: 'Blog', path: '/blog' },
   { label: 'Contact', path: '/contact' },
   { label: 'Pages', path: '/pages' },
