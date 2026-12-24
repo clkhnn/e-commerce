@@ -3,6 +3,7 @@ import { Switch, Route, useLocation } from 'react-router-dom';
 import HomePage from '../pages/HomePage';
 import ShopPage from '../pages/ShopPage.jsx';
 import ProductDetailPage from '../pages/ProductDetailPage.jsx';
+import ContactPage from '../pages/ContactPage.jsx';
 
 function TemporaryPage({ title }) {
   return (
@@ -56,8 +57,9 @@ function PageContent() {
         />
 
         <Route
+          exact
           path="/contact"
-          render={() => <TemporaryPage title="Contact" />}
+          component={ContactPage}
         />
 
         <Route
