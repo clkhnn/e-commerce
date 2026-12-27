@@ -1,9 +1,63 @@
+import { useForm } from 'react-hook-form';
+
 function SignupPage() {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm();
+
+  const onSubmit = () => {};
+
   return (
-    <section className="mx-auto w-full max-w-[1200px] px-4 py-10">
-      <h1 className="text-2xl font-bold text-[#252B42]">
-        Create an Account
-      </h1>
+    <section className="flex w-full justify-center bg-[#FAFAFA] px-4 py-12">
+      <div className="w-full max-w-[500px] rounded-[8px] bg-white p-6 shadow-sm sm:p-10">
+        <h1 className="mb-2 text-center text-[28px] font-bold text-[#252B42]">
+          Create an Account
+        </h1>
+
+        <p className="mb-8 text-center text-[14px] text-[#737373]">
+          Sign up to create your account.
+        </p>
+
+        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-5">
+          <div className="flex flex-col gap-2">
+            <label
+              htmlFor="name"
+              className="text-[14px] font-bold text-[#252B42]"
+            >
+              Name
+            </label>
+
+            <input
+              id="name"
+              type="text"
+              placeholder="Enter your name"
+              {...register('name', {
+                required: 'Name is required.',
+                minLength: {
+                  value: 3,
+                  message: 'Name must be at least 3 characters.',
+                },
+              })}
+              className="h-[48px] rounded-[5px] border border-[#D6D6D6] px-4 text-[14px] outline-none focus:border-[#23A6F0]"
+            />
+
+            {errors.name && (
+              <p className="text-[12px] text-[#E74040]">
+                {errors.name.message}
+              </p>
+            )}
+          </div>
+
+          <button
+            type="submit"
+            className="h-[48px] rounded-[5px] bg-[#23A6F0] text-[14px] font-bold text-white"
+          >
+            Sign Up
+          </button>
+        </form>
+      </div>
     </section>
   );
 }
