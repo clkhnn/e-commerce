@@ -49,6 +49,34 @@ function SignupPage() {
               </p>
             )}
           </div>
+          <div className="flex flex-col gap-2">
+            <label
+                htmlFor="email"
+                className="text-[14px] font-bold text-[#252B42]"
+            >
+                Email
+            </label>
+
+            <input
+                id="email"
+                type="email"
+                placeholder="Enter your email"
+                {...register('email', {
+                required: 'Email is required.',
+                pattern: {
+                value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                message: 'Please enter a valid email address.',
+            },
+    })}
+                className="h-[48px] rounded-[5px] border border-[#D6D6D6] px-4 text-[14px] outline-none focus:border-[#23A6F0]"
+            />
+
+            {errors.email && (
+        <p className="text-[12px] text-[#E74040]">
+      {errors.email.message}
+    </p>
+  )}
+</div>
 
           <button
             type="submit"
