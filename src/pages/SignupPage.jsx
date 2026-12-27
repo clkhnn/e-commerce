@@ -77,6 +77,40 @@ function SignupPage() {
     </p>
   )}
 </div>
+<div className="flex flex-col gap-2">
+  <label
+    htmlFor="password"
+    className="text-[14px] font-bold text-[#252B42]"
+  >
+    Password
+  </label>
+
+  <input
+    id="password"
+    type="password"
+    placeholder="Enter your password"
+    autoComplete="new-password"
+    {...register('password', {
+      required: 'Password is required.',
+      minLength: {
+        value: 8,
+        message: 'Password must be at least 8 characters.',
+      },
+      pattern: {
+        value: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/,
+        message:
+          'Password must contain uppercase, lowercase, number and special character.',
+      },
+    })}
+    className="h-[48px] rounded-[5px] border border-[#D6D6D6] px-4 text-[14px] outline-none focus:border-[#23A6F0]"
+  />
+
+  {errors.password && (
+    <p className="text-[12px] text-[#E74040]">
+      {errors.password.message}
+    </p>
+  )}
+</div>
 
           <button
             type="submit"
