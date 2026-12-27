@@ -2,10 +2,11 @@ import { useForm } from 'react-hook-form';
 
 function SignupPage() {
   const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm();
+  register,
+  handleSubmit,
+  watch,
+  formState: { errors },
+} = useForm();
 
   const onSubmit = () => {};
 
@@ -108,6 +109,33 @@ function SignupPage() {
   {errors.password && (
     <p className="text-[12px] text-[#E74040]">
       {errors.password.message}
+    </p>
+  )}
+</div>
+<div className="flex flex-col gap-2">
+  <label
+    htmlFor="passwordConfirm"
+    className="text-[14px] font-bold text-[#252B42]"
+  >
+    Confirm Password
+  </label>
+
+  <input
+    id="passwordConfirm"
+    type="password"
+    placeholder="Confirm your password"
+    autoComplete="new-password"
+    {...register('passwordConfirm', {
+      required: 'Please confirm your password.',
+      validate: (value) =>
+        value === watch('password') || 'Passwords do not match.',
+    })}
+    className="h-[48px] rounded-[5px] border border-[#D6D6D6] px-4 text-[14px] outline-none focus:border-[#23A6F0]"
+  />
+
+  {errors.passwordConfirm && (
+    <p className="text-[12px] text-[#E74040]">
+      {errors.passwordConfirm.message}
     </p>
   )}
 </div>
