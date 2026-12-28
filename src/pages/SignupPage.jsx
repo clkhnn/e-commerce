@@ -1,12 +1,75 @@
+import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
+import api from '../api/axiosInstance';
 
 function SignupPage() {
+  const [roles, setRoles] = useState([]);
+  const [rolesLoading, setRolesLoading] = useState(true);
+  const [rolesError, setRolesError] = useState('');
   const {
   register,
   handleSubmit,
   watch,
+  setValue,
   formState: { errors },
-} = useForm();
+} = useForm({
+  defaultValues: {
+    role_id: 3,
+  },
+});
+useEffect(() => {
+  const controller = new AbortController();
+
+  const fetchRoles = async () => {
+    try {
+      setRolesLoading(true);
+      setRolesError('');
+
+      const response = await api.get('/roles', {
+        signal: controller.signal,
+      });
+
+      if (!Array.isArray(response.data)) {
+        throw new Error('Invalid roles response.');
+      }
+
+      const validRoles = response.data.filter(
+        (role) =>
+          Number.isInteger(Number(role.id)) &&
+          typeof role.code === 'string' &&
+          typeof role.name === 'string'
+      );
+
+      const customerRole = validRoles.find(
+        (role) => role.code === 'customer'
+      );
+
+      if (!customerRole) {
+        throw new Error('Customer role not found.');
+      }
+
+      setRoles(validRoles);
+
+      setValue('role_id', Number(customerRole.id));
+    } catch (error) {
+      if (controller.signal.aborted) return;
+
+      setRolesError(
+        'Roles could not be loaded. Please refresh the page.'
+      );
+    } finally {
+      if (!controller.signal.aborted) {
+        setRolesLoading(false);
+      }
+    }
+  };
+
+  fetchRoles();
+
+  return () => {
+    controller.abort();
+  };
+}, [setValue]);
 
   const onSubmit = () => {};
 
@@ -136,6 +199,45 @@ function SignupPage() {
   {errors.passwordConfirm && (
     <p className="text-[12px] text-[#E74040]">
       {errors.passwordConfirm.message}
+    </p>
+  )}
+</div>
+<div className="flex flex-col gap-2">
+  <label
+    htmlFor="role_id"
+    className="text-[14px] font-bold text-[#252B42]"
+  >
+    Account Type
+  </label>
+
+  {rolesLoading ? (
+    <p className="text-[14px] text-[#737373]">
+      Loading account types...
+    </p>
+  ) : rolesError ? (
+    <p className="text-[12px] text-[#E74040]" role="alert">
+      {rolesError}
+    </p>
+  ) : (
+    <select
+      id="role_id"
+      {...register('role_id', {
+        required: 'Please select an account type.',
+        valueAsNumber: true,
+      })}
+      className="h-[48px] rounded-[5px] border border-[#D6D6D6] bg-white px-4 text-[14px] outline-none focus:border-[#23A6F0]"
+    >
+      {roles.map((role) => (
+        <option key={role.id} value={role.id}>
+          {role.name}
+        </option>
+      ))}
+    </select>
+  )}
+
+  {errors.role_id && (
+    <p className="text-[12px] text-[#E74040]" role="alert">
+      {errors.role_id.message}
     </p>
   )}
 </div>
