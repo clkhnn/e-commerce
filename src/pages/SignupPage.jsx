@@ -321,6 +321,39 @@ useEffect(() => {
     )}
   </div>
 )}
+{isStoreRole && (
+  <div className="flex flex-col gap-2">
+    <label
+      htmlFor="store-tax-no"
+      className="text-[14px] font-bold text-[#252B42]"
+    >
+      Store Tax ID
+    </label>
+
+    <input
+      id="store-tax-no"
+      type="text"
+      maxLength={12}
+      autoCapitalize="characters"
+      placeholder="T1234V123456"
+      {...register('store.tax_no', {
+        required: 'Store Tax ID is required.',
+        setValueAs: (value) => value.trim().toUpperCase(),
+        pattern: {
+          value: /^T\d{4}V\d{6}$/,
+          message: 'Tax ID must match the format TXXXXVXXXXXX.',
+        },
+      })}
+      className="h-[48px] rounded-[5px] border border-[#D6D6D6] px-4 text-[14px] outline-none focus:border-[#23A6F0]"
+    />
+
+    {errors.store?.tax_no && (
+      <p className="text-[12px] text-[#E74040]" role="alert">
+        {errors.store.tax_no.message}
+      </p>
+    )}
+  </div>
+)}
 
           <button
             type="submit"
