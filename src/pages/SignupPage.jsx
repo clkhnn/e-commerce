@@ -16,7 +16,11 @@ function SignupPage() {
   defaultValues: {
     role_id: 3,
   },
+  shouldUnregister: true,
 });
+const selectedRoleId = watch('role_id');
+const isStoreRole = selectedRoleId === 2;
+
 useEffect(() => {
   const controller = new AbortController();
 
@@ -241,6 +245,36 @@ useEffect(() => {
     </p>
   )}
 </div>
+{isStoreRole && (
+  <div className="flex flex-col gap-2">
+    <label
+      htmlFor="store-name"
+      className="text-[14px] font-bold text-[#252B42]"
+    >
+      Store Name
+    </label>
+
+    <input
+      id="store-name"
+      type="text"
+      placeholder="Enter your store name"
+      {...register('store.name', {
+        required: 'Store name is required.',
+        validate: (value) =>
+          value.trim().length >= 3 ||
+          'Store name must be at least 3 characters.',
+        setValueAs: (value) => value.trim(),
+      })}
+      className="h-[48px] rounded-[5px] border border-[#D6D6D6] px-4 text-[14px] outline-none focus:border-[#23A6F0]"
+    />
+
+    {errors.store?.name && (
+      <p className="text-[12px] text-[#E74040]" role="alert">
+        {errors.store.name.message}
+      </p>
+    )}
+  </div>
+)}
 
           <button
             type="submit"
