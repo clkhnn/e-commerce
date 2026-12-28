@@ -275,6 +275,52 @@ useEffect(() => {
     )}
   </div>
 )}
+{isStoreRole && (
+  <div className="flex flex-col gap-2">
+    <label
+      htmlFor="store-phone"
+      className="text-[14px] font-bold text-[#252B42]"
+    >
+      Store Phone
+    </label>
+
+    <input
+      id="store-phone"
+      type="tel"
+      inputMode="tel"
+      autoComplete="tel"
+      placeholder="05XX XXX XX XX"
+      {...register('store.phone', {
+        required: 'Store phone is required.',
+        setValueAs: (value) => {
+          let digits = value.replace(/\D/g, '');
+
+          if (digits.startsWith('0090') && digits.length === 14) {
+            digits = digits.slice(4);
+          } else if (digits.startsWith('90') && digits.length === 12) {
+            digits = digits.slice(2);
+          }
+
+          if (digits.length === 10) {
+            digits = `0${digits}`;
+          }
+
+          return digits;
+        },
+        validate: (value) =>
+          /^0(?:[2-5]\d{9}|800\d{7}|850\d{7})$/.test(value) ||
+          'Please enter a valid phone number.',
+      })}
+      className="h-[48px] rounded-[5px] border border-[#D6D6D6] px-4 text-[14px] outline-none focus:border-[#23A6F0]"
+    />
+
+    {errors.store?.phone && (
+      <p className="text-[12px] text-[#E74040]" role="alert">
+        {errors.store.phone.message}
+      </p>
+    )}
+  </div>
+)}
 
           <button
             type="submit"
