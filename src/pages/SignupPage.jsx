@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
+import { useHistory } from 'react-router-dom';
+import { toast } from 'react-toastify';
 import api from '../api/axiosInstance';
 
 function isValidTurkishIban(value) {
@@ -32,12 +34,14 @@ function SignupPage() {
   const [roles, setRoles] = useState([]);
   const [rolesLoading, setRolesLoading] = useState(true);
   const [rolesError, setRolesError] = useState('');
+  const [submitError, setSubmitError] = useState('');
+  const history = useHistory();
   const {
   register,
   handleSubmit,
   watch,
   setValue,
-  formState: { errors },
+  formState: { errors, isSubmitting },
 } = useForm({
   defaultValues: {
     role_id: 3,
@@ -101,7 +105,79 @@ useEffect(() => {
   };
 }, [setValue]);
 
-  const onSubmit = () => {};
+  const onSubmit = async (formData) => {
+  setSubmitError('');
+
+  const selectedRole = roles.find(
+    (role) => Number(role.id) === Number(formData.role_id)
+  );
+
+  if (!selectedRole) {
+    setSubmitError('Please select a valid account type.');
+    return;
+  }
+
+  const payload = {
+    name: formData.name.trim(),
+    email: formData.email.trim(),
+    password: formData.password,
+    role_id: Number(formData.role_id),
+  };
+
+  if (selectedRole.code === 'store') {
+    if (!formData.store) {
+      setSubmitError('Please complete all store information.');
+      return;
+    }
+
+    payload.store = {
+      name: formData.store.name,
+      phone: formData.store.phone,
+      tax_no: formData.store.tax_no,
+      bank_account: formData.store.bank_account,
+    };
+  }
+
+  try {
+    await api.post('/signup', payload);
+
+    toast.warning(
+      'You need to click link in email to activate your account!'
+    );
+
+    if (history.length > 1) {
+      history.goBack();
+    } else {
+      history.push('/');
+    }
+  } catch (error) {
+  const apiError = error.response?.data;
+
+  if (apiError?.err?.code === '23505') {
+    const isDuplicateEmail =
+      apiError.err.constraint === 'users_email_key';
+
+    setSubmitError(
+      isDuplicateEmail
+        ? 'This email address is already registered. Please use another email.'
+        : 'An account with these details already exists. Please check your information.'
+    );
+
+    return;
+  }
+
+  const responseMessage =
+    apiError?.message ?? apiError?.error;
+
+  setSubmitError(
+    typeof responseMessage === 'string' &&
+      responseMessage.trim().length > 0 &&
+      responseMessage.length <= 250
+      ? responseMessage
+      : 'Unable to create your account. Please check your details and try again.'
+  );
+}
+};
 
   return (
     <section className="flex w-full justify-center bg-[#FAFAFA] px-4 py-12">
@@ -419,12 +495,29 @@ useEffect(() => {
     )}
   </div>
 )}
+{submitError && (
+  <p
+    className="text-[12px] text-[#E74040]"
+    role="alert"
+  >
+    {submitError}
+  </p>
+)}
           <button
-            type="submit"
-            className="h-[48px] rounded-[5px] bg-[#23A6F0] text-[14px] font-bold text-white"
-          >
-            Sign Up
-          </button>
+  type="submit"
+  disabled={isSubmitting}
+  aria-busy={isSubmitting}
+  className="flex h-[48px] items-center justify-center gap-2 rounded-[5px] bg-[#23A6F0] text-[14px] font-bold text-white disabled:cursor-not-allowed disabled:opacity-70"
+>
+  {isSubmitting && (
+    <span
+      className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent"
+      aria-hidden="true"
+    />
+  )}
+
+  {isSubmitting ? 'Creating account...' : 'Sign Up'}
+</button>
         </form>
       </div>
     </section>
