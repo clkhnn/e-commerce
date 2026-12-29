@@ -2,6 +2,32 @@ import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import api from '../api/axiosInstance';
 
+function isValidTurkishIban(value) {
+  if (typeof value !== 'string') return false;
+
+  const iban = value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
+
+  if (!/^TR\d{7}0[A-Z0-9]{16}$/.test(iban)) {
+    return false;
+  }
+
+  const rearranged = `${iban.slice(4)}${iban.slice(0, 4)}`;
+
+  let remainder = 0;
+
+  for (const character of rearranged) {
+    const numericValue = /[A-Z]/.test(character)
+      ? String(character.charCodeAt(0) - 55)
+      : character;
+
+    for (const digit of numericValue) {
+      remainder = (remainder * 10 + Number(digit)) % 97;
+    }
+  }
+
+  return remainder === 1;
+}
+
 function SignupPage() {
   const [roles, setRoles] = useState([]);
   const [rolesLoading, setRolesLoading] = useState(true);
@@ -354,7 +380,45 @@ useEffect(() => {
     )}
   </div>
 )}
+{isStoreRole && (
+  <div className="flex flex-col gap-2">
+    <label
+      htmlFor="store-bank-account"
+      className="text-[14px] font-bold text-[#252B42]"
+    >
+      Store Bank Account (IBAN)
+    </label>
 
+    <input
+      id="store-bank-account"
+      type="text"
+      inputMode="text"
+      maxLength={32}
+      autoCapitalize="characters"
+      autoComplete="off"
+      spellCheck={false}
+      placeholder="TR ile başlayan IBAN"
+      {...register('store.bank_account', {
+        required: 'Store IBAN is required.',
+        setValueAs: (value) =>
+          value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase(),
+        validate: (value) =>
+          isValidTurkishIban(value) ||
+          'Please enter a valid IBAN.',
+      })}
+      className="h-[48px] rounded-[5px] border border-[#D6D6D6] px-4 text-[14px] outline-none focus:border-[#23A6F0]"
+    />
+
+    {errors.store?.bank_account && (
+      <p
+        className="text-[12px] text-[#E74040]"
+        role="alert"
+      >
+        {errors.store.bank_account.message}
+      </p>
+    )}
+  </div>
+)}
           <button
             type="submit"
             className="h-[48px] rounded-[5px] bg-[#23A6F0] text-[14px] font-bold text-white"
