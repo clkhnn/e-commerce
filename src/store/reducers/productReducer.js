@@ -8,49 +8,52 @@ const initialState = {
   fetchState: 'NOT_FETCHED',
 };
 
+const validFetchStates = [
+  'NOT_FETCHED',
+  'FETCHING',
+  'FETCHED',
+  'FAILED',
+];
+
+const isNonNegativeInteger = (value) =>
+  Number.isSafeInteger(value) && value >= 0;
+
 function productReducer(state = initialState, action) {
   switch (action.type) {
     case 'SET_CATEGORIES':
-      return {
-        ...state,
-        categories: action.payload,
-      };
+      return Array.isArray(action.payload)
+        ? { ...state, categories: action.payload }
+        : state;
 
     case 'SET_PRODUCT_LIST':
-      return {
-        ...state,
-        productList: action.payload,
-      };
+      return Array.isArray(action.payload)
+        ? { ...state, productList: action.payload }
+        : state;
 
     case 'SET_TOTAL':
-      return {
-        ...state,
-        total: action.payload,
-      };
+      return isNonNegativeInteger(action.payload)
+        ? { ...state, total: action.payload }
+        : state;
 
     case 'SET_FETCH_STATE':
-      return {
-        ...state,
-        fetchState: action.payload,
-      };
+      return validFetchStates.includes(action.payload)
+        ? { ...state, fetchState: action.payload }
+        : state;
 
     case 'SET_LIMIT':
-      return {
-        ...state,
-        limit: action.payload,
-      };
+      return Number.isSafeInteger(action.payload) && action.payload > 0
+        ? { ...state, limit: action.payload }
+        : state;
 
     case 'SET_OFFSET':
-      return {
-        ...state,
-        offset: action.payload,
-      };
+      return isNonNegativeInteger(action.payload)
+        ? { ...state, offset: action.payload }
+        : state;
 
     case 'SET_FILTER':
-      return {
-        ...state,
-        filter: action.payload,
-      };
+      return typeof action.payload === 'string'
+        ? { ...state, filter: action.payload }
+        : state;
 
     default:
       return state;
