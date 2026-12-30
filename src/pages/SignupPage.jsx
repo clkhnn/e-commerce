@@ -35,6 +35,11 @@ function isValidTurkishIban(value) {
 function SignupPage() {
   const dispatch = useDispatch();
   const roles = useSelector((state) => state.client.roles);
+  const selectableRoles = roles.filter(
+  (role) =>
+    role.code === 'customer' ||
+    role.code === 'store'
+);
   const [rolesLoading, setRolesLoading] = useState(true);
   const [rolesError, setRolesError] = useState('');
   const [rolesRetryCount, setRolesRetryCount] = useState(0);
@@ -99,9 +104,9 @@ useEffect(() => {
 const onSubmit = async (formData) => {
   setSubmitError('');
 
-  const selectedRole = roles.find(
-    (role) => Number(role.id) === Number(formData.role_id)
-  );
+  const selectedRole = selectableRoles.find(
+  (role) => Number(role.id) === Number(formData.role_id)
+);
 
   if (!selectedRole) {
     setSubmitError('Please select a valid account type.');
@@ -336,7 +341,7 @@ const onSubmit = async (formData) => {
       })}
       className="h-[48px] rounded-[5px] border border-[#D6D6D6] bg-white px-4 text-[14px] outline-none focus:border-[#23A6F0]"
     >
-      {roles.map((role) => (
+      {selectableRoles.map((role) => (
         <option key={role.id} value={role.id}>
           {role.name}
         </option>
