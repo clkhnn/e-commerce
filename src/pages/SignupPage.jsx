@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useHistory } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
 import { toast } from 'react-toastify';
+import { fetchRolesIfNeeded } from '../store/thunks/clientThunks';
 import api from '../api/axiosInstance';
 
 function isValidTurkishIban(value) {
@@ -31,9 +33,16 @@ function isValidTurkishIban(value) {
 }
 
 function SignupPage() {
-  const [roles, setRoles] = useState([]);
+  const dispatch = useDispatch();
+  const roles = useSelector((state) => state.client.roles);
+  const selectableRoles = roles.filter(
+  (role) =>
+    role.code === 'customer' ||
+    role.code === 'store'
+);
   const [rolesLoading, setRolesLoading] = useState(true);
   const [rolesError, setRolesError] = useState('');
+  const [rolesRetryCount, setRolesRetryCount] = useState(0);
   const [submitError, setSubmitError] = useState('');
   const history = useHistory();
   const {
@@ -44,37 +53,29 @@ function SignupPage() {
   formState: { errors, isSubmitting },
 } = useForm({
   defaultValues: {
-    role_id: 3,
-  },
+  role_id: '',
+},
   shouldUnregister: true,
 });
 const selectedRoleId = watch('role_id');
-const isStoreRole = selectedRoleId === 2;
+
+const selectedRoleOption = selectableRoles.find(
+  (role) => Number(role.id) === Number(selectedRoleId)
+);
+
+const isStoreRole = selectedRoleOption?.code === 'store';
 
 useEffect(() => {
-  const controller = new AbortController();
+  let isMounted = true;
 
-  const fetchRoles = async () => {
+  const loadRoles = async () => {
     try {
       setRolesLoading(true);
       setRolesError('');
 
-      const response = await api.get('/roles', {
-        signal: controller.signal,
-      });
+      const loadedRoles = await dispatch(fetchRolesIfNeeded());
 
-      if (!Array.isArray(response.data)) {
-        throw new Error('Invalid roles response.');
-      }
-
-      const validRoles = response.data.filter(
-        (role) =>
-          Number.isInteger(Number(role.id)) &&
-          typeof role.code === 'string' &&
-          typeof role.name === 'string'
-      );
-
-      const customerRole = validRoles.find(
+      const customerRole = loadedRoles.find(
         (role) => role.code === 'customer'
       );
 
@@ -82,35 +83,35 @@ useEffect(() => {
         throw new Error('Customer role not found.');
       }
 
-      setRoles(validRoles);
-
-      setValue('role_id', Number(customerRole.id));
+      if (isMounted) {
+        setValue('role_id', Number(customerRole.id));
+      }
     } catch (error) {
-      if (controller.signal.aborted) return;
-
-      setRolesError(
-        'Roles could not be loaded. Please refresh the page.'
-      );
+      if (isMounted) {
+        setRolesError(
+          'Roles could not be loaded. Please refresh the page.'
+        );
+      }
     } finally {
-      if (!controller.signal.aborted) {
+      if (isMounted) {
         setRolesLoading(false);
       }
     }
   };
 
-  fetchRoles();
+  loadRoles();
 
   return () => {
-    controller.abort();
+    isMounted = false;
   };
-}, [setValue]);
+}, [dispatch, setValue, rolesRetryCount]);
 
-  const onSubmit = async (formData) => {
+const onSubmit = async (formData) => {
   setSubmitError('');
 
-  const selectedRole = roles.find(
-    (role) => Number(role.id) === Number(formData.role_id)
-  );
+  const selectedRole = selectableRoles.find(
+  (role) => Number(role.id) === Number(formData.role_id)
+);
 
   if (!selectedRole) {
     setSubmitError('Please select a valid account type.');
@@ -317,15 +318,27 @@ useEffect(() => {
   </label>
 
   {rolesLoading ? (
-    <p className="text-[14px] text-[#737373]">
-      Loading account types...
-    </p>
-  ) : rolesError ? (
+  <p className="text-[14px] text-[#737373]">
+    Loading account types...
+  </p>
+) : rolesError ? (
+  <div className="flex flex-col gap-2">
     <p className="text-[12px] text-[#E74040]" role="alert">
       {rolesError}
     </p>
-  ) : (
-    <select
+
+    <button
+      type="button"
+      onClick={() =>
+        setRolesRetryCount((current) => current + 1)
+      }
+      className="w-fit text-[14px] font-bold text-[#23A6F0] underline"
+    >
+      Try again
+    </button>
+  </div>
+) : (
+  <select
       id="role_id"
       {...register('role_id', {
         required: 'Please select an account type.',
@@ -333,7 +346,7 @@ useEffect(() => {
       })}
       className="h-[48px] rounded-[5px] border border-[#D6D6D6] bg-white px-4 text-[14px] outline-none focus:border-[#23A6F0]"
     >
-      {roles.map((role) => (
+      {selectableRoles.map((role) => (
         <option key={role.id} value={role.id}>
           {role.name}
         </option>
