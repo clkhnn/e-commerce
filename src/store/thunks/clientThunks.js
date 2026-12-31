@@ -1,10 +1,31 @@
-import api from '../../api/axiosInstance';
-import { setRoles } from '../actions/clientActions';
+import api from '../../api/axiosInstance.js';
+import { setRoles } from '../actions/clientActions.js';
 
 let rolesRequest = null;
 
 const delay = (ms) =>
   new Promise((resolve) => setTimeout(resolve, ms));
+
+const isValidRole = (role) => {
+  if (
+    role === null ||
+    typeof role !== 'object' ||
+    Array.isArray(role)
+  ) {
+    return false;
+  }
+
+  const roleId = Number(role.id);
+
+  return (
+    Number.isSafeInteger(roleId) &&
+    roleId > 0 &&
+    typeof role.code === 'string' &&
+    role.code.trim().length > 0 &&
+    typeof role.name === 'string' &&
+    role.name.trim().length > 0
+  );
+};
 
 const isRetryableError = (error) => {
   const status = error.response?.status;
@@ -40,18 +61,7 @@ export const fetchRolesIfNeeded = () => (dispatch, getState) => {
           throw new Error('Invalid roles response.');
         }
 
-        const validRoles = response.data.filter((role) => {
-          const roleId = Number(role?.id);
-
-          return (
-            Number.isSafeInteger(roleId) &&
-            roleId > 0 &&
-            typeof role.code === 'string' &&
-            role.code.trim().length > 0 &&
-            typeof role.name === 'string' &&
-            role.name.trim().length > 0
-          );
-        });
+        const validRoles = response.data.filter(isValidRole);
 
         const customerRole = validRoles.find(
           (role) => role.code === 'customer'
