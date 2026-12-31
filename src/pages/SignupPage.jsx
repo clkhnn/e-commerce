@@ -53,12 +53,17 @@ function SignupPage() {
   formState: { errors, isSubmitting },
 } = useForm({
   defaultValues: {
-    role_id: 3,
-  },
+  role_id: '',
+},
   shouldUnregister: true,
 });
 const selectedRoleId = watch('role_id');
-const isStoreRole = selectedRoleId === 2;
+
+const selectedRoleOption = selectableRoles.find(
+  (role) => Number(role.id) === Number(selectedRoleId)
+);
+
+const isStoreRole = selectedRoleOption?.code === 'store';
 
 useEffect(() => {
   let isMounted = true;
